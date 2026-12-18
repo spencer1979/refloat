@@ -29,6 +29,7 @@
 #include "data.h"
 #include "data_recorder.h"
 #include "footpad_sensor.h"
+#include "engine_sound.h"
 #include "haptic_feedback.h"
 #include "imu.h"
 #include "lcm.h"
@@ -163,6 +164,7 @@ static void main_freq_update_reconfigure(float frequency) {
     remote_configure(&d->remote, &d->float_conf, frequency);
 
     reverse_stop_configure(&d->reverse_stop, frequency);
+    engine_sound_configure(&d->engine_sound, &d->float_conf, frequency);
 }
 
 // Reconfigures all components dependent on the IMU loop frequency.
@@ -183,6 +185,11 @@ static void reconfigure(Data *d) {
     imu_freq_update_reconfigure(d->imu_freq_tracker.filter_frequency);
 
     haptic_feedback_configure(&d->haptic_feedback, &d->float_conf);
+    engine_sound_configure(
+        &d->engine_sound,
+        &d->float_conf,
+        d->main_freq_tracker.filter_frequency
+    );
     alert_tracker_configure(&d->alert_tracker, &d->float_conf);
 
     leds_configure(&d->leds, &d->float_conf.leds);
@@ -199,6 +206,9 @@ static void reconfigure(Data *d) {
 
 static void configure(Data *d) {
     state_set_disabled(&d->state, d->float_conf.disabled);
+    if (d->float_conf.disabled) {
+        engine_sound_stop(&d->engine_sound);
+    }
 
     d->main_loop_ticks = SYSTEM_TICK_RATE_HZ / MAIN_THREAD_FREQ;
 
@@ -833,6 +843,10 @@ static void refloat_thd(void *arg) {
             &d->time
         );
 
+        engine_sound_update(
+            &d->engine_sound, &d->state, &d->motor, d->haptic_feedback.is_playing
+        );
+
         bms_update(&d->bms, &d->float_conf.bms, &d->time);
 
         motor_data_evaluate_alerts(&d->motor, &d->alert_tracker, &d->time);
@@ -1091,7 +1105,7 @@ static void refloat_thd(void *arg) {
 // there's no way to check and the trailing end of the config will have bogus
 // numbers read from the EEPROM.
 #ifndef SERIALIZED_CONFIG_LENGTH
-#define SERIALIZED_CONFIG_LENGTH 320
+#define SERIALIZED_CONFIG_LENGTH 384
 #endif
 
 static void write_cfg_to_eeprom(Data *d) {
@@ -1241,6 +1255,7 @@ static void data_init(Data *d) {
     state_init(&d->state);
     footpad_sensor_init(&d->footpad);
     haptic_feedback_init(&d->haptic_feedback);
+    engine_sound_init(&d->engine_sound);
     alert_tracker_init(&d->alert_tracker);
     reverse_stop_init(&d->reverse_stop);
 
@@ -1465,6 +1480,9 @@ static void cmd_lock(Data *d, unsigned char *cfg) {
         read_cfg_from_eeprom(d);
         d->float_conf.disabled = cfg[0];
         state_set_disabled(&d->state, cfg[0]);
+        if (cfg[0]) {
+            engine_sound_stop(&d->engine_sound);
+        }
         write_cfg_to_eeprom(d);
     }
 }
@@ -2704,6 +2722,7 @@ static int get_cfg_xml(uint8_t **buffer) {
 // Called when code is stopped
 static void stop(void *arg) {
     Data *d = (Data *) arg;
+    engine_sound_stop(&d->engine_sound);
     VESC_IF->imu_set_read_callback(NULL);
     VESC_IF->set_app_data_handler(NULL);
     VESC_IF->conf_custom_clear_configs();

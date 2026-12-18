@@ -489,7 +489,10 @@ Item {
                 "tiltback_speed",
             ];
 
-            return !name.startsWith("haptic.") && !name.startsWith("hardware.") && !tuneBlacklist.includes(name);
+            return !name.startsWith("haptic.")
+                && !name.startsWith("engine_sound.")
+                && !name.startsWith("hardware.")
+                && !tuneBlacklist.includes(name);
         }
 
         function fetchConfig(tuneOnly) {
@@ -7995,6 +7998,103 @@ Item {
                         text: "Fullscreen Remote"
                         onClicked: {
                             remoteOverlay.open();
+                        }
+                    }
+
+                    Column {
+                        id: engineSoundPanel
+                        width: parent.width
+                        spacing: 0.05 * unit
+
+                        property bool engineSoundEnabled: false
+                        property real engineSoundVolume: 0.3
+
+                        function refresh() {
+                            if (!packageConfig.checkConfig()) {
+                                engineSoundEnabled = false;
+                                engineSoundVolume = 0.3;
+                                return;
+                            }
+                            engineSoundEnabled = packageConfig.getParamValue("engine_sound.enabled");
+                            engineSoundVolume = packageConfig.getParamValue("engine_sound.volume");
+                            engineSoundVolumeSlider.value = engineSoundVolume;
+                            engineSoundCheckBox.checked = engineSoundEnabled;
+                        }
+
+                        Connections {
+                            target: packageConfig
+                            function onUpdate() {
+                                engineSoundPanel.refresh();
+                            }
+                        }
+
+                        Component.onCompleted: engineSoundPanel.refresh()
+
+                        LText {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            font.pixelSize: fontSizeBig
+                            text: "Engine Sound"
+                        }
+
+                        RowLayout {
+                            width: parent.width
+                            Layout.alignment: Qt.AlignHCenter
+
+                            MenuCheckBox {
+                                id: engineSoundCheckBox
+                                size: 24
+                                enabled: packageConfig.checkConfig()
+                                onClicked: {
+                                    if (!packageConfig.checkConfig()) {
+                                        return;
+                                    }
+                                    packageConfig.pkgConfig.updateParamBool(
+                                        "engine_sound.enabled", checked
+                                    );
+                                    packageConfig.writeConfig();
+                                    engineSoundPanel.refresh();
+                                }
+                            }
+
+                            LText {
+                                text: "Enabled"
+                                font.pixelSize: fontSizeNormal
+                            }
+                        }
+
+                        LText {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            font.pixelSize: fontSizeNormal
+                            text: "Volume: %1 V".arg(engineSoundVolumeSlider.value.toFixed(2))
+                        }
+
+                        TapSlider {
+                            id: engineSoundVolumeSlider
+                            width: parent.width * 0.9
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            from: 0
+                            to: 2
+                            stepSize: 0.05
+                            enabled: packageConfig.checkConfig() && engineSoundPanel.engineSoundEnabled
+
+                            Timer {
+                                id: engineSoundVolumeWriteTimer
+                                interval: 175
+                                repeat: false
+                                onTriggered: {
+                                    if (!packageConfig.checkConfig()) {
+                                        return;
+                                    }
+                                    packageConfig.pkgConfig.updateParamDouble(
+                                        "engine_sound.volume", engineSoundVolumeSlider.value
+                                    );
+                                    packageConfig.writeConfig();
+                                    engineSoundPanel.refresh();
+                                }
+                            }
+
+                            onMoved: engineSoundVolumeWriteTimer.restart()
                         }
                     }
 

@@ -193,6 +193,18 @@ typedef struct {
 } CfgHapticFeedback;
 
 typedef struct {
+    bool enabled;
+    uint16_t erpm_min;
+    uint16_t erpm_max;
+    uint16_t freq1;
+    uint16_t freq2;
+    float am_hz_min;
+    float am_hz_max;
+    float am_depth;
+    float volume;
+} CfgEngineSound;
+
+typedef struct {
     float time_constant;
     float on_speed_time_constant;
     float off_speed_time_constant;
@@ -330,6 +342,7 @@ typedef struct {
     CfgRemote remote;
 
     CfgHapticFeedback haptic;
+    CfgEngineSound engine_sound;
     CfgBMS bms;
     CfgLeds leds;
     CfgHardware hardware;

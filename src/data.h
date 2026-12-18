@@ -27,6 +27,7 @@
 #include "filters/ema.h"
 #include "footpad_sensor.h"
 #include "frequency_tracker.h"
+#include "engine_sound.h"
 #include "haptic_feedback.h"
 #include "imu.h"
 #include "konami.h"
@@ -73,6 +74,7 @@ typedef struct {
     State state;
     FootpadSensor footpad;
     HapticFeedback haptic_feedback;
+    EngineSound engine_sound;
     AlertTracker alert_tracker;
     ReverseStop reverse_stop;
 

@@ -4033,6 +4033,150 @@ p, li { white-space: pre-wrap; }
             <cDefine>CFG_DFLT_IS_BEEPER_ENABLED</cDefine>
             <valInt>0</valInt>
         </is_beeper_enabled>
+        <engine_sound.enabled>
+            <longName>Enable Engine Sound</longName>
+            <type>5</type>
+            <transmittable>1</transmittable>
+            <description>Play a Tesla-style dual-tone engine sound while riding in the configured ERPM range. Disabled by default.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_ENABLED</cDefine>
+            <valInt>0</valInt>
+        </engine_sound.enabled>
+        <engine_sound.erpm_min>
+            <longName>Minimum ERPM</longName>
+            <type>2</type>
+            <transmittable>1</transmittable>
+            <description>ERPM at which engine sound fades in.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_ERPM_MIN</cDefine>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxInt>5000</maxInt>
+            <minInt>0</minInt>
+            <showDisplay>0</showDisplay>
+            <stepInt>50</stepInt>
+            <valInt>300</valInt>
+            <suffix></suffix>
+            <vTx>3</vTx>
+        </engine_sound.erpm_min>
+        <engine_sound.erpm_max>
+            <longName>Maximum ERPM</longName>
+            <type>2</type>
+            <transmittable>1</transmittable>
+            <description>ERPM at which engine sound fades out.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_ERPM_MAX</cDefine>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxInt>10000</maxInt>
+            <minInt>300</minInt>
+            <showDisplay>0</showDisplay>
+            <stepInt>50</stepInt>
+            <valInt>2500</valInt>
+            <suffix></suffix>
+            <vTx>3</vTx>
+        </engine_sound.erpm_max>
+        <engine_sound.freq1>
+            <longName>Tone 1 Frequency</longName>
+            <type>2</type>
+            <transmittable>1</transmittable>
+            <description>Frequency of the first tone (foc_play_tone channel 1).</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_FREQ1</cDefine>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxInt>600</maxInt>
+            <minInt>60</minInt>
+            <showDisplay>0</showDisplay>
+            <stepInt>10</stepInt>
+            <valInt>150</valInt>
+            <suffix> Hz</suffix>
+            <vTx>3</vTx>
+        </engine_sound.freq1>
+        <engine_sound.freq2>
+            <longName>Tone 2 Frequency</longName>
+            <type>2</type>
+            <transmittable>1</transmittable>
+            <description>Frequency of the second tone (foc_play_tone channel 2).</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_FREQ2</cDefine>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxInt>600</maxInt>
+            <minInt>60</minInt>
+            <showDisplay>0</showDisplay>
+            <stepInt>10</stepInt>
+            <valInt>190</valInt>
+            <suffix> Hz</suffix>
+            <vTx>3</vTx>
+        </engine_sound.freq2>
+        <engine_sound.am_hz_min>
+            <longName>Pulse Rate at Min ERPM</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>Amplitude modulation rate (Hz) at minimum ERPM.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_AM_HZ_MIN</cDefine>
+            <editorDecimalsDouble>1</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>12</maxDouble>
+            <minDouble>0.5</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.1</stepDouble>
+            <valDouble>2</valDouble>
+            <vTxDoubleScale>10</vTxDoubleScale>
+            <suffix> Hz</suffix>
+            <vTx>7</vTx>
+        </engine_sound.am_hz_min>
+        <engine_sound.am_hz_max>
+            <longName>Pulse Rate at Max ERPM</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>Amplitude modulation rate (Hz) at maximum ERPM.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_AM_HZ_MAX</cDefine>
+            <editorDecimalsDouble>1</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>20</maxDouble>
+            <minDouble>0.5</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.1</stepDouble>
+            <valDouble>8</valDouble>
+            <vTxDoubleScale>10</vTxDoubleScale>
+            <suffix> Hz</suffix>
+            <vTx>7</vTx>
+        </engine_sound.am_hz_max>
+        <engine_sound.am_depth>
+            <longName>Modulation Depth</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>Depth of volume pulsing (0 = no pulsing, 1 = full pulsing).</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_AM_DEPTH</cDefine>
+            <editorDecimalsDouble>2</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>1</maxDouble>
+            <minDouble>0</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.05</stepDouble>
+            <valDouble>0.6</valDouble>
+            <vTxDoubleScale>1000</vTxDoubleScale>
+            <suffix></suffix>
+            <vTx>7</vTx>
+        </engine_sound.am_depth>
+        <engine_sound.volume>
+            <longName>Maximum Volume</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>Peak output voltage for engine sound tones.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_VOLUME</cDefine>
+            <editorDecimalsDouble>2</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>2</maxDouble>
+            <minDouble>0</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.05</stepDouble>
+            <valDouble>0.3</valDouble>
+            <vTxDoubleScale>100</vTxDoubleScale>
+            <suffix> V</suffix>
+            <vTx>7</vTx>
+        </engine_sound.volume>
         <disabled>
             <longName>Disable Package</longName>
             <type>5</type>
@@ -4231,6 +4375,15 @@ p, li { white-space: pre-wrap; }
         <ser>bms.cell_ht_threshold</ser>
         <ser>bms.cell_lt_threshold</ser>
         <ser>bms.bms_ht_threshold</ser>
+        <ser>engine_sound.enabled</ser>
+        <ser>engine_sound.erpm_min</ser>
+        <ser>engine_sound.erpm_max</ser>
+        <ser>engine_sound.freq1</ser>
+        <ser>engine_sound.freq2</ser>
+        <ser>engine_sound.am_hz_min</ser>
+        <ser>engine_sound.am_hz_max</ser>
+        <ser>engine_sound.am_depth</ser>
+        <ser>engine_sound.volume</ser>
         <ser>meta.is_default</ser>
     </SerOrder>
     <Grouping>
@@ -4391,6 +4544,20 @@ p, li { white-space: pre-wrap; }
                     <param>haptic.min_strength</param>
                     <param>haptic.max_strength_speed</param>
                     <param>haptic.strength_curvature</param>
+                </subgroupParams>
+            </subgroup>
+            <subgroup>
+                <subgroupName>Engine Sound</subgroupName>
+                <subgroupParams>
+                    <param>engine_sound.enabled</param>
+                    <param>engine_sound.erpm_min</param>
+                    <param>engine_sound.erpm_max</param>
+                    <param>engine_sound.freq1</param>
+                    <param>engine_sound.freq2</param>
+                    <param>engine_sound.am_hz_min</param>
+                    <param>engine_sound.am_hz_max</param>
+                    <param>engine_sound.am_depth</param>
+                    <param>engine_sound.volume</param>
                 </subgroupParams>
             </subgroup>
             <subgroup>
