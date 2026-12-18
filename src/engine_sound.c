@@ -123,12 +123,7 @@ void engine_sound_configure(EngineSound *es, const RefloatConfig *cfg, float fre
     es->am_hz.alpha = ema_calculate_alpha_time_constant(AM_HZ_SMOOTH_TIME_CONSTANT, frequency);
 }
 
-void engine_sound_update(
-    EngineSound *es,
-    const State *state,
-    const MotorData *md,
-    bool alert_active
-) {
+void engine_sound_update(EngineSound *es, const State *state, const MotorData *md, bool alert_active) {
     if (!VESC_IF->foc_play_tone || !es->cfg) {
         return;
     }

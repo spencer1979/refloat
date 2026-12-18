@@ -28,8 +28,8 @@
 #include "charging.h"
 #include "data.h"
 #include "data_recorder.h"
-#include "footpad_sensor.h"
 #include "engine_sound.h"
+#include "footpad_sensor.h"
 #include "haptic_feedback.h"
 #include "imu.h"
 #include "lcm.h"
@@ -185,11 +185,7 @@ static void reconfigure(Data *d) {
     imu_freq_update_reconfigure(d->imu_freq_tracker.filter_frequency);
 
     haptic_feedback_configure(&d->haptic_feedback, &d->float_conf);
-    engine_sound_configure(
-        &d->engine_sound,
-        &d->float_conf,
-        d->main_freq_tracker.filter_frequency
-    );
+    engine_sound_configure(&d->engine_sound, &d->float_conf, d->main_freq_tracker.filter_frequency);
     alert_tracker_configure(&d->alert_tracker, &d->float_conf);
 
     leds_configure(&d->leds, &d->float_conf.leds);
@@ -843,9 +839,7 @@ static void refloat_thd(void *arg) {
             &d->time
         );
 
-        engine_sound_update(
-            &d->engine_sound, &d->state, &d->motor, d->haptic_feedback.is_playing
-        );
+        engine_sound_update(&d->engine_sound, &d->state, &d->motor, d->haptic_feedback.is_playing);
 
         bms_update(&d->bms, &d->float_conf.bms, &d->time);
 
