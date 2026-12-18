@@ -144,9 +144,7 @@ void engine_sound_update(
 
     float voltage = 0.0f;
     bool should_play = false;
-    engine_sound_calc_output(
-        es, state, md, alert_active, accel_confidence, &voltage, &should_play
-    );
+    engine_sound_calc_output(es, state, md, alert_active, accel_confidence, &voltage, &should_play);
     engine_sound_output_tones(es, voltage, should_play);
 }
 
