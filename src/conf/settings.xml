@@ -4061,7 +4061,7 @@ p, li { white-space: pre-wrap; }
             <longName>Maximum ERPM</longName>
             <type>2</type>
             <transmittable>1</transmittable>
-            <description>ERPM at which engine sound fades out.</description>
+            <description>ERPM at which engine sound fades out. Default matches about 15 km/h on a 275 mm wheel with 15 pole pairs; adjust for your wheel size and motor poles.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_ERPM_MAX</cDefine>
             <editorScale>1</editorScale>
             <editAsPercentage>0</editAsPercentage>
@@ -4069,7 +4069,7 @@ p, li { white-space: pre-wrap; }
             <minInt>300</minInt>
             <showDisplay>0</showDisplay>
             <stepInt>50</stepInt>
-            <valInt>2500</valInt>
+            <valInt>4350</valInt>
             <suffix></suffix>
             <vTx>3</vTx>
         </engine_sound.erpm_max>
