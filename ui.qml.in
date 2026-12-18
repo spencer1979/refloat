@@ -8188,7 +8188,22 @@ Item {
                             to: 7
                             stepSize: 1
                             value: 5
-                            onValueChanged: commands.sendAudioAlert(0, audioVolumeSlider.value)
+
+                            Timer {
+                                id: asrVolumeWriteTimer
+                                interval: 175
+                                repeat: false
+                                onTriggered: {
+                                    commands.sendAudioAlert(0, audioVolumeSlider.value);
+                                }
+                            }
+
+                            onMoved: asrVolumeWriteTimer.restart()
+                            onPressedChanged: {
+                                if (!pressed) {
+                                    asrVolumeWriteTimer.restart();
+                                }
+                            }
 
                             background: Rectangle {
                                 x: audioVolumeSlider.leftPadding
