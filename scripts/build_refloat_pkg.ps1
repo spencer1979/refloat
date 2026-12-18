@@ -337,6 +337,9 @@ $originalReadme = $null
 try {
     $originalReadme = Add-BuildCommitSectionToReadme -repoRoot $repoRoot
     & $bashExe -lc $buildScript
+    if ($LASTEXITCODE -ne 0) {
+        throw "Build failed: bash exit code $LASTEXITCODE"
+    }
 }
 finally {
     if ($null -ne $originalReadme) {

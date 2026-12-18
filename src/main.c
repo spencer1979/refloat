@@ -1381,6 +1381,7 @@ static void cmd_send_all_data(Data *d, unsigned char mode) {
     static const int bufsize = 60;
     uint8_t buffer[bufsize];
     int32_t ind = 0;
+    bool asr_hw_control_sent = false;
 
     buffer[ind++] = 101;  // Package ID
     buffer[ind++] = COMMAND_GET_ALLDATA;
@@ -1444,6 +1445,7 @@ static void cmd_send_all_data(Data *d, unsigned char mode) {
             //[ volume(0-7) | type(1-8) ]
             // ↑ 高 4 bits    ↑ 低 4 bits
             buffer[ind++] = d->asr_hw_control;
+            asr_hw_control_sent = true;
             // ind = 42
         }
         if (mode >= 3) {
@@ -1465,7 +1467,9 @@ static void cmd_send_all_data(Data *d, unsigned char mode) {
     }
 
     SEND_APP_DATA(buffer, bufsize, ind);
-    d->asr_hw_control = 0;  // Reset both volume and alert type after sending.
+    if (asr_hw_control_sent) {
+        d->asr_hw_control = 0;  // Reset after the value was published in this response.
+    }
 }
 
 static void split(unsigned char byte, int *h1, int *h2) {
