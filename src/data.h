@@ -132,6 +132,6 @@ typedef struct {
 
     uint64_t odometer;
     //[ volume(0-7) | alert_type(1-8) ]
-    //↑ 高 4 bits    ↑ 低 4 bits
+    // ↑ 高 4 bits    ↑ 低 4 bits
     uint8_t asr_hw_control;
 } Data;
