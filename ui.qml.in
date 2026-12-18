@@ -8007,12 +8007,12 @@ Item {
                         spacing: 0.05 * unit
 
                         property bool engineSoundEnabled: false
-                        property real engineSoundVolume: 0.3
+                        property real engineSoundVolume: 0.55
 
                         function refresh() {
                             if (!packageConfig.checkConfig()) {
                                 engineSoundEnabled = false;
-                                engineSoundVolume = 0.3;
+                                engineSoundVolume = 0.55;
                                 return;
                             }
                             engineSoundEnabled = packageConfig.getParamValue("engine_sound.enabled");
@@ -8095,6 +8095,15 @@ Item {
                             }
 
                             onMoved: engineSoundVolumeWriteTimer.restart()
+                        }
+
+                        LText {
+                            width: parent.width
+                            wrapMode: Text.WordWrap
+                            horizontalAlignment: Text.AlignHCenter
+                            font.pixelSize: fontSizeNormal
+                            color: Utility.getAppHexColor("disabledText")
+                            text: "For pedestrian warning outdoors: raise volume and tune Tone 1/2 in Refloat Cfg (220–350 Hz often carries better than deep bass)."
                         }
                     }
 

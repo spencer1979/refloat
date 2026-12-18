@@ -4037,7 +4037,7 @@ p, li { white-space: pre-wrap; }
             <longName>Enable Engine Sound</longName>
             <type>5</type>
             <transmittable>1</transmittable>
-            <description>Play a Tesla-style dual-tone engine sound while riding in the configured ERPM range. Disabled by default.</description>
+            <description>Play a dual-tone engine sound while riding in the configured ERPM range, intended as a pedestrian warning in open air. Disabled by default; enable after mounting and tune volume and frequencies outdoors.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_ENABLED</cDefine>
             <valInt>0</valInt>
         </engine_sound.enabled>
@@ -4074,10 +4074,10 @@ p, li { white-space: pre-wrap; }
             <vTx>3</vTx>
         </engine_sound.erpm_max>
         <engine_sound.freq1>
-            <longName>Tone 1 Frequency</longName>
+            <longName>Tone 1 Frequency (outdoor / pedestrian)</longName>
             <type>2</type>
             <transmittable>1</transmittable>
-            <description>Frequency of the first tone (foc_play_tone channel 1).</description>
+            <description>Frequency of the first tone (foc_play_tone channel 1). Defaults favor audibility outdoors; very low Hz may feel like vibration more than sound. For pedestrian warning in open air, try 220–350 Hz and adjust by ear.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_FREQ1</cDefine>
             <editorScale>1</editorScale>
             <editAsPercentage>0</editAsPercentage>
@@ -4085,15 +4085,15 @@ p, li { white-space: pre-wrap; }
             <minInt>60</minInt>
             <showDisplay>0</showDisplay>
             <stepInt>10</stepInt>
-            <valInt>150</valInt>
+            <valInt>240</valInt>
             <suffix> Hz</suffix>
             <vTx>3</vTx>
         </engine_sound.freq1>
         <engine_sound.freq2>
-            <longName>Tone 2 Frequency</longName>
+            <longName>Tone 2 Frequency (outdoor / pedestrian)</longName>
             <type>2</type>
             <transmittable>1</transmittable>
-            <description>Frequency of the second tone (foc_play_tone channel 2).</description>
+            <description>Frequency of the second tone (foc_play_tone channel 2). Keep a modest separation from Tone 1 for a dual-tone warning; increase both tones if pedestrians still cannot hear you outdoors.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_FREQ2</cDefine>
             <editorScale>1</editorScale>
             <editAsPercentage>0</editAsPercentage>
@@ -4101,7 +4101,7 @@ p, li { white-space: pre-wrap; }
             <minInt>60</minInt>
             <showDisplay>0</showDisplay>
             <stepInt>10</stepInt>
-            <valInt>190</valInt>
+            <valInt>300</valInt>
             <suffix> Hz</suffix>
             <vTx>3</vTx>
         </engine_sound.freq2>
@@ -4109,7 +4109,7 @@ p, li { white-space: pre-wrap; }
             <longName>Pulse Rate at Min ERPM</longName>
             <type>1</type>
             <transmittable>1</transmittable>
-            <description>Amplitude modulation rate (Hz) at minimum ERPM.</description>
+            <description>How fast the warning pulses at low riding speed. Slightly higher defaults make the sound more noticeable to pedestrians without changing pitch.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_AM_HZ_MIN</cDefine>
             <editorDecimalsDouble>1</editorDecimalsDouble>
             <editorScale>1</editorScale>
@@ -4118,7 +4118,7 @@ p, li { white-space: pre-wrap; }
             <minDouble>0.5</minDouble>
             <showDisplay>0</showDisplay>
             <stepDouble>0.1</stepDouble>
-            <valDouble>2</valDouble>
+            <valDouble>2.5</valDouble>
             <vTxDoubleScale>10</vTxDoubleScale>
             <suffix> Hz</suffix>
             <vTx>7</vTx>
@@ -4127,7 +4127,7 @@ p, li { white-space: pre-wrap; }
             <longName>Pulse Rate at Max ERPM</longName>
             <type>1</type>
             <transmittable>1</transmittable>
-            <description>Amplitude modulation rate (Hz) at maximum ERPM.</description>
+            <description>Pulse rate at higher ERPM; increases with speed so bystanders hear a faster rhythm as you accelerate.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_AM_HZ_MAX</cDefine>
             <editorDecimalsDouble>1</editorDecimalsDouble>
             <editorScale>1</editorScale>
@@ -4136,16 +4136,16 @@ p, li { white-space: pre-wrap; }
             <minDouble>0.5</minDouble>
             <showDisplay>0</showDisplay>
             <stepDouble>0.1</stepDouble>
-            <valDouble>8</valDouble>
+            <valDouble>9.5</valDouble>
             <vTxDoubleScale>10</vTxDoubleScale>
             <suffix> Hz</suffix>
             <vTx>7</vTx>
         </engine_sound.am_hz_max>
         <engine_sound.am_depth>
-            <longName>Modulation Depth</longName>
+            <longName>Modulation Depth (pedestrian notice)</longName>
             <type>1</type>
             <transmittable>1</transmittable>
-            <description>Depth of volume pulsing (0 = no pulsing, 1 = full pulsing).</description>
+            <description>How strongly volume pulses between soft and loud (0 = steady, 1 = strongest pulsing). Higher values help pedestrians notice the warning in noise; start moderate and increase only if needed.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_AM_DEPTH</cDefine>
             <editorDecimalsDouble>2</editorDecimalsDouble>
             <editorScale>1</editorScale>
@@ -4154,16 +4154,16 @@ p, li { white-space: pre-wrap; }
             <minDouble>0</minDouble>
             <showDisplay>0</showDisplay>
             <stepDouble>0.05</stepDouble>
-            <valDouble>0.6</valDouble>
+            <valDouble>0.72</valDouble>
             <vTxDoubleScale>1000</vTxDoubleScale>
             <suffix></suffix>
             <vTx>7</vTx>
         </engine_sound.am_depth>
         <engine_sound.volume>
-            <longName>Maximum Volume</longName>
+            <longName>Maximum Volume (start moderate outdoors)</longName>
             <type>1</type>
             <transmittable>1</transmittable>
-            <description>Peak output voltage for engine sound tones.</description>
+            <description>Peak output voltage for both tones (same scale as haptic audible strength). Default is a moderate outdoor starting point; raise in open air for pedestrian warning, but increase slowly—motor heat and rider vibration rise with volume.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_VOLUME</cDefine>
             <editorDecimalsDouble>2</editorDecimalsDouble>
             <editorScale>1</editorScale>
@@ -4172,7 +4172,7 @@ p, li { white-space: pre-wrap; }
             <minDouble>0</minDouble>
             <showDisplay>0</showDisplay>
             <stepDouble>0.05</stepDouble>
-            <valDouble>0.3</valDouble>
+            <valDouble>0.55</valDouble>
             <vTxDoubleScale>100</vTxDoubleScale>
             <suffix> V</suffix>
             <vTx>7</vTx>
