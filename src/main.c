@@ -17,15 +17,13 @@
 // You should have received a copy of the GNU General Public License along with
 // this program. If not, see <http://www.gnu.org/licenses/>.
 
-#include "balance_filter.h"
-
 #include "vesc_c_if.h"
 
 #include "atr.h"
+#include "balance_filter.h"
 #include "bms.h"
 #include "booster.h"
 #include "brake_tilt.h"
-#include "balance_filter.h"
 #include "charging.h"
 #include "data.h"
 #include "data_recorder.h"
