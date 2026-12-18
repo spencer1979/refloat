@@ -41,6 +41,7 @@ static void engine_sound_calc_output(
     const State *state,
     const MotorData *md,
     bool alert_active,
+    float accel_confidence,
     float *voltage_out,
     bool *should_play_out
 ) {
@@ -82,6 +83,13 @@ static void engine_sound_calc_output(
 
         ema_update(&es->gain, target_gain);
         *voltage_out = es->cfg->volume * es->gain.value * (depth * am + (1.0f - depth));
+
+        if (es->cfg->vibration_limit) {
+            const float floor_scale = es->cfg->vibration_min_scale;
+            const float vibration_scale = clampf(accel_confidence, floor_scale, 1.0f);
+            *voltage_out *= vibration_scale;
+        }
+
         *should_play_out = es->gain.value > GAIN_OFF_THRESHOLD && *voltage_out > 0.0f;
         return;
     }
@@ -124,7 +132,11 @@ void engine_sound_configure(EngineSound *es, const RefloatConfig *cfg, float fre
 }
 
 void engine_sound_update(
-    EngineSound *es, const State *state, const MotorData *md, bool alert_active
+    EngineSound *es,
+    const State *state,
+    const MotorData *md,
+    bool alert_active,
+    float accel_confidence
 ) {
     if (!VESC_IF->foc_play_tone || !es->cfg) {
         return;
@@ -132,7 +144,9 @@ void engine_sound_update(
 
     float voltage = 0.0f;
     bool should_play = false;
-    engine_sound_calc_output(es, state, md, alert_active, &voltage, &should_play);
+    engine_sound_calc_output(
+        es, state, md, alert_active, accel_confidence, &voltage, &should_play
+    );
     engine_sound_output_tones(es, voltage, should_play);
 }
 

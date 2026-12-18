@@ -4177,6 +4177,32 @@ p, li { white-space: pre-wrap; }
             <suffix> V</suffix>
             <vTx>7</vTx>
         </engine_sound.volume>
+        <engine_sound.vibration_limit>
+            <longName>Limit Volume When IMU Trust Is Low</longName>
+            <type>5</type>
+            <transmittable>1</transmittable>
+            <description>Reduces engine sound volume when the balance filter reports low accelerometer confidence (extra vibration or acceleration disturbing the IMU). Does not change balance tuning—only scales audible output. Recommended on when using strong or low-frequency tones.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_VIBRATION_LIMIT</cDefine>
+            <valInt>1</valInt>
+        </engine_sound.vibration_limit>
+        <engine_sound.vibration_min_scale>
+            <longName>Minimum Volume Scale Under Vibration Limit</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>Floor for volume scaling when IMU trust is low (0 = could mute, 1 = no reduction). At 0.4, volume never drops below 40% of the computed level unless you disable the limit.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_VIBRATION_MIN_SCALE</cDefine>
+            <editorDecimalsDouble>2</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>1</maxDouble>
+            <minDouble>0</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.05</stepDouble>
+            <valDouble>0.4</valDouble>
+            <vTxDoubleScale>1000</vTxDoubleScale>
+            <suffix></suffix>
+            <vTx>7</vTx>
+        </engine_sound.vibration_min_scale>
         <disabled>
             <longName>Disable Package</longName>
             <type>5</type>
@@ -4384,6 +4410,8 @@ p, li { white-space: pre-wrap; }
         <ser>engine_sound.am_hz_max</ser>
         <ser>engine_sound.am_depth</ser>
         <ser>engine_sound.volume</ser>
+        <ser>engine_sound.vibration_limit</ser>
+        <ser>engine_sound.vibration_min_scale</ser>
         <ser>meta.is_default</ser>
     </SerOrder>
     <Grouping>
@@ -4558,6 +4586,8 @@ p, li { white-space: pre-wrap; }
                     <param>engine_sound.am_hz_max</param>
                     <param>engine_sound.am_depth</param>
                     <param>engine_sound.volume</param>
+                    <param>engine_sound.vibration_limit</param>
+                    <param>engine_sound.vibration_min_scale</param>
                 </subgroupParams>
             </subgroup>
             <subgroup>

@@ -202,6 +202,8 @@ typedef struct {
     float am_hz_max;
     float am_depth;
     float volume;
+    bool vibration_limit;
+    float vibration_min_scale;
 } CfgEngineSound;
 
 typedef struct {

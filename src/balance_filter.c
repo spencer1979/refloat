@@ -60,6 +60,7 @@ void balance_filter_init(BalanceFilterData *data) {
     data->q3 = quat[3];
     ema_init(&data->acc_mag);
     ema_reset(&data->acc_mag, 1.0f);
+    data->accel_confidence = 1.0f;
 }
 
 void balance_filter_configure(
@@ -89,6 +90,7 @@ void balance_filter_update(BalanceFilterData *data, float *gyro_xyz, float *acce
     // by a small number
     if (accel_norm > 0.01) {
         float accel_confidence = calculate_acc_confidence(accel_norm, data);
+        data->accel_confidence = accel_confidence;
         float two_kp_pitch = 2.0 * data->kp_pitch * accel_confidence;
         float two_kp_roll = 2.0 * data->kp_roll * accel_confidence;
         float two_kp_yaw = 2.0 * data->kp_yaw * accel_confidence;
@@ -165,4 +167,8 @@ float balance_filter_get_yaw(const BalanceFilterData *data) {
     const float q3 = data->q3;
 
     return -atan2f(q0 * q3 + q1 * q2, 0.5 - (q2 * q2 + q3 * q3));
+}
+
+float balance_filter_accel_confidence(const BalanceFilterData *data) {
+    return data->accel_confidence;
 }

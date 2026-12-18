@@ -27,6 +27,7 @@ typedef struct {
     float q2;
     float q3;
     EMA acc_mag;
+    float accel_confidence;
 
     // parameters
     float kp_pitch;
@@ -45,5 +46,7 @@ void balance_filter_update(BalanceFilterData *data, float *gyro_xyz, float *acce
 float balance_filter_get_roll(const BalanceFilterData *data);
 float balance_filter_get_pitch(const BalanceFilterData *data);
 float balance_filter_get_yaw(const BalanceFilterData *data);
+
+float balance_filter_accel_confidence(const BalanceFilterData *data);
 
 #endif

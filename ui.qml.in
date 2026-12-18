@@ -8103,7 +8103,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter
                             font.pixelSize: fontSizeNormal
                             color: Utility.getAppHexColor("disabledText")
-                            text: "For pedestrian warning outdoors: raise volume and tune Tone 1/2 in Refloat Cfg (220–350 Hz often carries better than deep bass)."
+                            text: "Outdoor pedestrian warning: raise volume and tune tones in Cfg. If the deck vibrates and balance feels rough, keep “Limit Volume When IMU Trust Is Low” on in Engine Sound."
                         }
                     }
 

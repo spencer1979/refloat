@@ -37,7 +37,11 @@ void engine_sound_init(EngineSound *es);
 void engine_sound_configure(EngineSound *es, const RefloatConfig *cfg, float frequency);
 
 void engine_sound_update(
-    EngineSound *es, const State *state, const MotorData *md, bool alert_active
+    EngineSound *es,
+    const State *state,
+    const MotorData *md,
+    bool alert_active,
+    float accel_confidence
 );
 
 void engine_sound_stop(EngineSound *es);

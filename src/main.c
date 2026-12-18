@@ -25,6 +25,7 @@
 #include "bms.h"
 #include "booster.h"
 #include "brake_tilt.h"
+#include "balance_filter.h"
 #include "charging.h"
 #include "data.h"
 #include "data_recorder.h"
@@ -839,7 +840,13 @@ static void refloat_thd(void *arg) {
             &d->time
         );
 
-        engine_sound_update(&d->engine_sound, &d->state, &d->motor, d->haptic_feedback.is_playing);
+        engine_sound_update(
+            &d->engine_sound,
+            &d->state,
+            &d->motor,
+            d->haptic_feedback.is_playing,
+            balance_filter_accel_confidence(&d->balance_filter)
+        );
 
         bms_update(&d->bms, &d->float_conf.bms, &d->time);
 
@@ -1099,7 +1106,7 @@ static void refloat_thd(void *arg) {
 // there's no way to check and the trailing end of the config will have bogus
 // numbers read from the EEPROM.
 #ifndef SERIALIZED_CONFIG_LENGTH
-#define SERIALIZED_CONFIG_LENGTH 384
+#define SERIALIZED_CONFIG_LENGTH 400
 #endif
 
 static void write_cfg_to_eeprom(Data *d) {
