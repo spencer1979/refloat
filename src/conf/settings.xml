@@ -4563,20 +4563,7 @@ p, li { white-space: pre-wrap; }
                     <param>haptic.duty.strength</param>
                     <param>haptic.error.frequency</param>
                     <param>haptic.error.strength</param>
-                    <param>::sep::Vibration Feedback</param>
-                    <param>haptic.vibrate.frequency</param>
-                    <param>haptic.vibrate.strength</param>
-                    <param>::sep::General</param>
-                    <param>haptic.duty_solid_offset</param>
-                    <param>haptic.current_threshold</param>
-                    <param>haptic.min_strength</param>
-                    <param>haptic.max_strength_speed</param>
-                    <param>haptic.strength_curvature</param>
-                </subgroupParams>
-            </subgroup>
-            <subgroup>
-                <subgroupName>Engine Sound</subgroupName>
-                <subgroupParams>
+                    <param>::sep::Engine Sound</param>
                     <param>engine_sound.enabled</param>
                     <param>engine_sound.erpm_min</param>
                     <param>engine_sound.erpm_max</param>
@@ -4588,6 +4575,15 @@ p, li { white-space: pre-wrap; }
                     <param>engine_sound.volume</param>
                     <param>engine_sound.vibration_limit</param>
                     <param>engine_sound.vibration_min_scale</param>
+                    <param>::sep::Vibration Feedback</param>
+                    <param>haptic.vibrate.frequency</param>
+                    <param>haptic.vibrate.strength</param>
+                    <param>::sep::General</param>
+                    <param>haptic.duty_solid_offset</param>
+                    <param>haptic.current_threshold</param>
+                    <param>haptic.min_strength</param>
+                    <param>haptic.max_strength_speed</param>
+                    <param>haptic.strength_curvature</param>
                 </subgroupParams>
             </subgroup>
             <subgroup>
