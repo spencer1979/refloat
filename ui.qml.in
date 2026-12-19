@@ -8239,41 +8239,6 @@ Item {
                         text: "Engine Sound"
                     }
 
-                    RowLayout {
-                        width: parent.width
-
-                        LText {
-                            text: "Enabled"
-                            font.pixelSize: fontSizeSmall
-                        }
-
-                        Item { Layout.fillWidth: true }
-
-                        MenuCheckBox {
-                            id: engineSoundCheckBox
-                            size: 0.35 * unit
-                            enabled: packageConfig.checkConfig()
-                            checked: engineSoundPanel.engineSoundEnabled
-
-                            onCheckedChanged: {
-                                if (engineSoundPanel.loadingConfig) {
-                                    return;
-                                }
-                                if (!packageConfig.checkConfig()) {
-                                    return;
-                                }
-                                if (checked === engineSoundPanel.engineSoundEnabled) {
-                                    return;
-                                }
-                                packageConfig.pkgConfig.updateParamBool(
-                                    "engine_sound.enabled", checked
-                                );
-                                packageConfig.writeConfig();
-                                engineSoundPanel.engineSoundEnabled = checked;
-                            }
-                        }
-                    }
-
                     Column {
                         width: parent.width
                         spacing: 0.05 * unit
@@ -8295,13 +8260,17 @@ Item {
                             }
                         }
 
-                        Slider {
-                            id: engineSoundVolumeSlider
+                        RowLayout {
                             width: parent.width
-                            from: 0
-                            to: 2
-                            stepSize: 0.05
-                            enabled: packageConfig.checkConfig() && engineSoundPanel.engineSoundEnabled
+                            spacing: 0.08 * unit
+
+                            Slider {
+                                id: engineSoundVolumeSlider
+                                Layout.fillWidth: true
+                                from: 0
+                                to: 2
+                                stepSize: 0.05
+                                enabled: packageConfig.checkConfig() && engineSoundPanel.engineSoundEnabled
 
                             Timer {
                                 id: engineSoundVolumeWriteTimer
@@ -8350,6 +8319,39 @@ Item {
                                 radius: width / 2
                                 color: engineSoundVolumeSlider.pressed ? Utility.getAppHexColor("lightAccent") : Utility.getAppHexColor("lightText")
                             }
+                            }
+
+                            MenuCheckBox {
+                                id: engineSoundCheckBox
+                                size: 0.35 * unit
+                                Layout.alignment: Qt.AlignVCenter
+                                enabled: packageConfig.checkConfig()
+                                checked: engineSoundPanel.engineSoundEnabled
+
+                                onCheckedChanged: {
+                                    if (engineSoundPanel.loadingConfig) {
+                                        return;
+                                    }
+                                    if (!packageConfig.checkConfig()) {
+                                        return;
+                                    }
+                                    if (checked === engineSoundPanel.engineSoundEnabled) {
+                                        return;
+                                    }
+                                    packageConfig.pkgConfig.updateParamBool(
+                                        "engine_sound.enabled", checked
+                                    );
+                                    packageConfig.writeConfig();
+                                    engineSoundPanel.engineSoundEnabled = checked;
+                                }
+                            }
+                        }
+
+                        LText {
+                            width: parent.width
+                            font.pixelSize: fontSizeSmall
+                            color: Utility.getAppHexColor("disabledText")
+                            text: "Check to enable engine sound; slide volume when enabled."
                         }
                     }
 
