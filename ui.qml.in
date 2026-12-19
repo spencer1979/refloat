@@ -8330,11 +8330,16 @@ Item {
                             if (!packageConfig.checkConfig()) {
                                 return;
                             }
+                            engineSoundVolumeWriteTimer.stop();
                             var enabled = !engineSoundPanel.engineSoundEnabled;
+                            packageConfig.pkgConfig.updateParamDouble(
+                                "engine_sound.volume", engineSoundVolumeSlider.value
+                            );
                             packageConfig.pkgConfig.updateParamBool(
                                 "engine_sound.enabled", enabled
                             );
                             packageConfig.writeConfig();
+                            engineSoundPanel.engineSoundVolume = engineSoundVolumeSlider.value;
                             engineSoundPanel.engineSoundEnabled = enabled;
                         }
                     }
