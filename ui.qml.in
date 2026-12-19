@@ -8260,17 +8260,13 @@ Item {
                             }
                         }
 
-                        RowLayout {
+                        Slider {
+                            id: engineSoundVolumeSlider
                             width: parent.width
-                            spacing: 0.08 * unit
-
-                            Slider {
-                                id: engineSoundVolumeSlider
-                                Layout.fillWidth: true
-                                from: 0
-                                to: 2
-                                stepSize: 0.05
-                                enabled: packageConfig.checkConfig() && engineSoundPanel.engineSoundEnabled
+                            from: 0
+                            to: 2
+                            stepSize: 0.05
+                            enabled: packageConfig.checkConfig()
 
                             Timer {
                                 id: engineSoundVolumeWriteTimer
@@ -8319,40 +8315,35 @@ Item {
                                 radius: width / 2
                                 color: engineSoundVolumeSlider.pressed ? Utility.getAppHexColor("lightAccent") : Utility.getAppHexColor("lightText")
                             }
-                            }
-
-                            MenuCheckBox {
-                                id: engineSoundCheckBox
-                                size: 0.35 * unit
-                                Layout.alignment: Qt.AlignVCenter
-                                enabled: packageConfig.checkConfig()
-                                checked: engineSoundPanel.engineSoundEnabled
-
-                                onCheckedChanged: {
-                                    if (engineSoundPanel.loadingConfig) {
-                                        return;
-                                    }
-                                    if (!packageConfig.checkConfig()) {
-                                        return;
-                                    }
-                                    if (checked === engineSoundPanel.engineSoundEnabled) {
-                                        return;
-                                    }
-                                    packageConfig.pkgConfig.updateParamBool(
-                                        "engine_sound.enabled", checked
-                                    );
-                                    packageConfig.writeConfig();
-                                    engineSoundPanel.engineSoundEnabled = checked;
-                                }
-                            }
                         }
+                    }
 
-                        LText {
-                            width: parent.width
-                            font.pixelSize: fontSizeSmall
-                            color: Utility.getAppHexColor("disabledText")
-                            text: "Check to enable engine sound; slide volume when enabled."
+                    Button {
+                        width: parent.width
+                        enabled: packageConfig.checkConfig()
+                        text: engineSoundPanel.engineSoundEnabled ? "Engine Sound On" : "Engine Sound Off"
+
+                        onClicked: {
+                            if (engineSoundPanel.loadingConfig) {
+                                return;
+                            }
+                            if (!packageConfig.checkConfig()) {
+                                return;
+                            }
+                            var enabled = !engineSoundPanel.engineSoundEnabled;
+                            packageConfig.pkgConfig.updateParamBool(
+                                "engine_sound.enabled", enabled
+                            );
+                            packageConfig.writeConfig();
+                            engineSoundPanel.engineSoundEnabled = enabled;
                         }
+                    }
+
+                    LText {
+                        width: parent.width
+                        font.pixelSize: fontSizeSmall
+                        color: Utility.getAppHexColor("disabledText")
+                        text: "Slide volume anytime; tap the button to turn engine sound on or off."
                     }
 
                     LText {
