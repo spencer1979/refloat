@@ -4085,7 +4085,7 @@ p, li { white-space: pre-wrap; }
             <minInt>60</minInt>
             <showDisplay>0</showDisplay>
             <stepInt>10</stepInt>
-            <valInt>240</valInt>
+            <valInt>420</valInt>
             <suffix> Hz</suffix>
             <vTx>3</vTx>
         </engine_sound.freq1>
@@ -4101,7 +4101,7 @@ p, li { white-space: pre-wrap; }
             <minInt>60</minInt>
             <showDisplay>0</showDisplay>
             <stepInt>10</stepInt>
-            <valInt>300</valInt>
+            <valInt>500</valInt>
             <suffix> Hz</suffix>
             <vTx>3</vTx>
         </engine_sound.freq2>
