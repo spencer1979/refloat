@@ -4077,7 +4077,7 @@ p, li { white-space: pre-wrap; }
             <longName>Tone 1 Frequency (outdoor / pedestrian)</longName>
             <type>2</type>
             <transmittable>1</transmittable>
-            <description>Frequency of the first tone (foc_play_tone channel 1). Defaults favor audibility outdoors; very low Hz may feel like vibration more than sound. For pedestrian warning in open air, try 220–350 Hz and adjust by ear.</description>
+            <description>Frequency of the first tone (foc_play_tone channel 1). Defaults favor audibility outdoors; very low Hz may feel like vibration more than sound. For pedestrian warning in open air, try 380–450 Hz with Tone 2 slightly higher and adjust by ear.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_FREQ1</cDefine>
             <editorScale>1</editorScale>
             <editAsPercentage>0</editAsPercentage>
