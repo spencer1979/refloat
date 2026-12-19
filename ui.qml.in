@@ -7746,6 +7746,7 @@ Item {
             TabButton {text: "Tunes"}
             TabButton {text: "Control"}
             TabButton {text: "ASR_HW"}
+            TabButton {text: "ENGINE"}
             TabButton {text: "Data"}
 
             background: Rectangle {
@@ -8009,112 +8010,6 @@ Item {
                         }
                     }
 
-                    Column {
-                        id: engineSoundPanel
-                        width: parent.width
-                        spacing: 0.05 * unit
-
-                        property bool engineSoundEnabled: false
-                        property real engineSoundVolume: 0.55
-
-                        function refresh() {
-                            if (!packageConfig.checkConfig()) {
-                                engineSoundEnabled = false;
-                                engineSoundVolume = 0.55;
-                                return;
-                            }
-                            engineSoundEnabled = packageConfig.getParamValue("engine_sound.enabled");
-                            engineSoundVolume = packageConfig.getParamValue("engine_sound.volume");
-                            engineSoundVolumeSlider.value = engineSoundVolume;
-                            engineSoundCheckBox.checked = engineSoundEnabled;
-                        }
-
-                        Connections {
-                            target: packageConfig
-                            function onUpdate() {
-                                engineSoundPanel.refresh();
-                            }
-                        }
-
-                        Component.onCompleted: engineSoundPanel.refresh()
-
-                        LText {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            font.pixelSize: fontSizeBig
-                            text: "Engine Sound"
-                        }
-
-                        RowLayout {
-                            width: parent.width
-                            Layout.alignment: Qt.AlignHCenter
-
-                            MenuCheckBox {
-                                id: engineSoundCheckBox
-                                size: 24
-                                enabled: packageConfig.checkConfig()
-                                onClicked: {
-                                    if (!packageConfig.checkConfig()) {
-                                        return;
-                                    }
-                                    packageConfig.pkgConfig.updateParamBool(
-                                        "engine_sound.enabled", checked
-                                    );
-                                    packageConfig.writeConfig();
-                                    engineSoundPanel.refresh();
-                                }
-                            }
-
-                            LText {
-                                text: "Enabled"
-                                font.pixelSize: fontSizeNormal
-                            }
-                        }
-
-                        LText {
-                            width: parent.width
-                            horizontalAlignment: Text.AlignHCenter
-                            font.pixelSize: fontSizeNormal
-                            text: "Volume: %1 V".arg(engineSoundVolumeSlider.value.toFixed(2))
-                        }
-
-                        TapSlider {
-                            id: engineSoundVolumeSlider
-                            width: parent.width * 0.9
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            from: 0
-                            to: 2
-                            stepSize: 0.05
-                            enabled: packageConfig.checkConfig() && engineSoundPanel.engineSoundEnabled
-
-                            Timer {
-                                id: engineSoundVolumeWriteTimer
-                                interval: 175
-                                repeat: false
-                                onTriggered: {
-                                    if (!packageConfig.checkConfig()) {
-                                        return;
-                                    }
-                                    packageConfig.pkgConfig.updateParamDouble(
-                                        "engine_sound.volume", engineSoundVolumeSlider.value
-                                    );
-                                    packageConfig.writeConfig();
-                                    engineSoundPanel.refresh();
-                                }
-                            }
-
-                            onMoved: engineSoundVolumeWriteTimer.restart()
-                        }
-
-                        LText {
-                            width: parent.width
-                            wrapMode: Text.WordWrap
-                            horizontalAlignment: Text.AlignHCenter
-                            font.pixelSize: fontSizeNormal
-                            color: Utility.getAppHexColor("disabledText")
-                            text: "Outdoor pedestrian warning: raise volume and tune tones in Cfg. If the deck vibrates and balance feels rough, keep “Limit Volume When IMU Trust Is Low” on in Engine Sound."
-                        }
-                    }
-
                     LText {
                         anchors.horizontalCenter: parent.horizontalCenter
 
@@ -8293,6 +8188,177 @@ Item {
                                 commands.sendAudioAlert(8, 0);
                         }
                     }
+                    }
+                }
+            }
+
+            ScrollView {
+                Layout.fillHeight: true
+                Layout.fillWidth: true
+                contentWidth: availableWidth
+                clip: true
+
+                Column {
+                    id: engineSoundPanel
+                    anchors.fill: parent
+                    anchors.margins: 0.2 * unit
+                    spacing: 0.12 * unit
+
+                    property bool engineSoundEnabled: false
+                    property real engineSoundVolume: 0.55
+                    property bool loadingConfig: false
+
+                    function refresh() {
+                        loadingConfig = true;
+                        if (!packageConfig.checkConfig()) {
+                            engineSoundEnabled = false;
+                            engineSoundVolume = 0.55;
+                            engineSoundVolumeSlider.value = engineSoundVolume;
+                            loadingConfig = false;
+                            return;
+                        }
+                        engineSoundEnabled = packageConfig.getParamValue("engine_sound.enabled");
+                        engineSoundVolume = packageConfig.getParamValue("engine_sound.volume");
+                        engineSoundVolumeSlider.value = engineSoundVolume;
+                        loadingConfig = false;
+                    }
+
+                    Connections {
+                        target: packageConfig
+                        function onUpdate() {
+                            engineSoundPanel.refresh();
+                        }
+                    }
+
+                    Component.onCompleted: engineSoundPanel.refresh()
+
+                    LText {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        font.pixelSize: fontSizeBig
+                        text: "Engine Sound"
+                    }
+
+                    RowLayout {
+                        width: parent.width
+
+                        LText {
+                            text: "Enabled"
+                            font.pixelSize: fontSizeSmall
+                        }
+
+                        Item { Layout.fillWidth: true }
+
+                        MenuCheckBox {
+                            id: engineSoundCheckBox
+                            size: 0.35 * unit
+                            enabled: packageConfig.checkConfig()
+                            checked: engineSoundPanel.engineSoundEnabled
+
+                            onCheckedChanged: {
+                                if (engineSoundPanel.loadingConfig) {
+                                    return;
+                                }
+                                if (!packageConfig.checkConfig()) {
+                                    return;
+                                }
+                                if (checked === engineSoundPanel.engineSoundEnabled) {
+                                    return;
+                                }
+                                packageConfig.pkgConfig.updateParamBool(
+                                    "engine_sound.enabled", checked
+                                );
+                                packageConfig.writeConfig();
+                                engineSoundPanel.engineSoundEnabled = checked;
+                            }
+                        }
+                    }
+
+                    Column {
+                        width: parent.width
+                        spacing: 0.05 * unit
+
+                        RowLayout {
+                            width: parent.width
+
+                            LText {
+                                text: "Volume (audio voltage)"
+                                font.pixelSize: fontSizeSmall
+                            }
+
+                            Item { Layout.fillWidth: true }
+
+                            LText {
+                                text: engineSoundVolumeSlider.value.toFixed(2) + " V"
+                                font.pixelSize: fontSizeSmall
+                                horizontalAlignment: Text.AlignRight
+                            }
+                        }
+
+                        Slider {
+                            id: engineSoundVolumeSlider
+                            width: parent.width
+                            from: 0
+                            to: 2
+                            stepSize: 0.05
+                            enabled: packageConfig.checkConfig() && engineSoundPanel.engineSoundEnabled
+
+                            Timer {
+                                id: engineSoundVolumeWriteTimer
+                                interval: 175
+                                repeat: false
+                                onTriggered: {
+                                    if (!packageConfig.checkConfig()) {
+                                        return;
+                                    }
+                                    packageConfig.pkgConfig.updateParamDouble(
+                                        "engine_sound.volume", engineSoundVolumeSlider.value
+                                    );
+                                    packageConfig.writeConfig();
+                                    engineSoundPanel.engineSoundVolume = engineSoundVolumeSlider.value;
+                                }
+                            }
+
+                            onMoved: engineSoundVolumeWriteTimer.restart()
+                            onPressedChanged: {
+                                if (!pressed) {
+                                    engineSoundVolumeWriteTimer.restart();
+                                }
+                            }
+
+                            background: Rectangle {
+                                x: engineSoundVolumeSlider.leftPadding
+                                y: engineSoundVolumeSlider.topPadding + engineSoundVolumeSlider.availableHeight / 2 - height / 2
+                                width: engineSoundVolumeSlider.availableWidth
+                                height: 0.08 * unit
+                                radius: height / 2
+                                color: Utility.getAppHexColor("disabledText")
+
+                                Rectangle {
+                                    width: engineSoundVolumeSlider.visualPosition * parent.width
+                                    height: parent.height
+                                    radius: parent.radius
+                                    color: Utility.getAppHexColor("lightAccent")
+                                }
+                            }
+
+                            handle: Rectangle {
+                                x: engineSoundVolumeSlider.leftPadding + engineSoundVolumeSlider.visualPosition * (engineSoundVolumeSlider.availableWidth - width)
+                                y: engineSoundVolumeSlider.topPadding + engineSoundVolumeSlider.availableHeight / 2 - height / 2
+                                width: 0.3 * unit
+                                height: 0.3 * unit
+                                radius: width / 2
+                                color: engineSoundVolumeSlider.pressed ? Utility.getAppHexColor("lightAccent") : Utility.getAppHexColor("lightText")
+                            }
+                        }
+                    }
+
+                    LText {
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                        font.pixelSize: fontSizeSmall
+                        color: Utility.getAppHexColor("disabledText")
+                        text: "Outdoor pedestrian warning: enable after mounting, raise volume outdoors, and tune tones in Cfg > Haptic Feedback > Engine Sound. If the deck vibrates and balance feels rough, keep “Limit Volume When IMU Trust Is Low” on."
                     }
                 }
             }
