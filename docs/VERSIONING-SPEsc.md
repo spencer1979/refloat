@@ -16,3 +16,11 @@ The first stable SPEsc engine-sound build was tagged upstream-style as `v1.3.5`;
 Push only SPEsc tags matching `v*_*_R*`. GitHub Actions `Create Release` runs on `v[0-9]+.[0-9]+.[0-9]+_R[0-9]+`, checks the tag against `version`, and titles the release **Refloat 1.3.1_R1 for SPEsc hardware** (version varies).
 
 Historical engine-sound tags `v1.3.1`–`v1.3.5` on this fork are retired in favour of `v1.3.1_R1` and later `_R*` tags.
+
+## Release notes (GitHub 介紹)
+
+For `_R*` tags, CI does **not** use upstream `changelog.py` (it would list Lukáš’s `Feature:` / `Fix:` commits, not your SPEsc work).
+
+1. **Automatic:** Edit [`RELEASE-NOTES-SPEsc.md`](RELEASE-NOTES-SPEsc.md) before tagging; push the tag to regenerate the draft release.
+2. **One-off:** On GitHub, edit the draft release body after CI finishes.
+3. **Per commit (optional):** Use [git trailers](https://git-scm.com/docs/git-interpret-trailers) `Feature:` / `Fix:` in commit messages (upstream style); only matters if you switch back to `changelog.py` for non-`_R` releases.

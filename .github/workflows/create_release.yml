@@ -76,11 +76,19 @@ jobs:
           if [[ "${{env.PRERELEASE}}" == "true" ]]; then
             echo "**WARNING: This is a test version of the package. Bugs may be present.**" > release_notes.md
             echo "" >> release_notes.md
+          else
+            : > release_notes.md
           fi
           echo "**Use at your own risk!!!**" >> release_notes.md
           echo "" >> release_notes.md
-
-          python changelog.py >> release_notes.md
+          if [[ "${{github.ref_name}}" =~ _R[0-9]+$ ]]; then
+            echo "## Changes in this SPEsc build" >> release_notes.md
+            echo "" >> release_notes.md
+            cat docs/RELEASE-NOTES-SPEsc.md >> release_notes.md
+            echo "" >> release_notes.md
+          else
+            python changelog.py >> release_notes.md
+          fi
 
       - name: Create Release
         uses: ncipollo/release-action@v1
