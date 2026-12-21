@@ -4,10 +4,10 @@ This fork targets **SPEsc VESC hardware**. Commits from `a2b55d96` onward add en
 
 ## Scheme
 
-- **Base line**: `1.3.1` (upstream-aligned feature base).
-- **SPEsc releases**: `1.3.1_R1`, `1.3.1_R2`, … (`R` = SPEsc-specific release revision on that base).
-- **Git tag**: `v1.3.1_R2` (must match the `version` file exactly).
-- **Package / UI version string**: same as the `version` file (e.g. `1.3.1_R2`).
+- **Base line**: upstream Refloat version this SPEsc build merges (e.g. `1.3.2`).
+- **SPEsc releases**: `1.3.2_R2`, … (`R` = SPEsc-specific release revision on that base).
+- **Git tag**: `v1.3.2_R2` (must match the `version` file exactly).
+- **Package / UI version string**: same as the `version` file (e.g. `1.3.2_R2`).
 
 The first stable SPEsc engine-sound build was tagged upstream-style as `v1.3.5`; it is renamed to **`v1.3.1_R1`**.
 

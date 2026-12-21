@@ -2,6 +2,10 @@
 
 **Target hardware:** SPEsc VESC only. Not tested on stock Trampa / other VESC boards.
 
+### Upstream base
+
+- Built on **Refloat 1.3.2** (UI config read/write fixes, tune/BMS exclusions, RT_TUNE updates, and related fixes from [lukash/refloat](https://github.com/lukash/refloat)).
+
 ### Engine sound
 
 - Dual-tone reverse-warning sound via FOC beep, with enable, volume, tone frequencies, and ERPM range in **Refloat Cfg** under **Audible Feedback** and the **ENGINE** tab in the package UI.
