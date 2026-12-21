@@ -36,7 +36,7 @@ jobs:
           fi
           VER="${TAG#v}"
           if [[ $TAG =~ _R[0-9]+$ ]]; then
-            echo "RELEASE_TITLE=Refloat ${VER} (Spencer retrofit)" >> $GITHUB_ENV
+            echo "RELEASE_TITLE=Refloat ${VER} for SPEsc hardware" >> $GITHUB_ENV
           else
             echo "RELEASE_TITLE=Refloat ${VER}" >> $GITHUB_ENV
           fi
