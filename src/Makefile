@@ -32,11 +32,11 @@ $(CONF_GEN_FILES) &: conf/settings.xml
 	sed -i "s/^uint8_t data_/__attribute__((used)) uint8_t data_/g" conf/confxml.c
 
 PACKAGE_NAME=`cat ../package_name | cut -c-20`
-VERSION=`cat ../version`
-MAJOR=`cat ../version | cut -d. -f1`
-MINOR=`cat ../version | cut -d. -f2`
-PATCH=`cat ../version | cut -d. -f3 | cut -d- -f1`
-SUFFIX=`cat ../version | cut -d. -f3 | cut -d- -f2- | cut -c-20`
+VERSION=`cat ../version | tr -d '\r\n' | tr -d ' '`
+MAJOR=`cat ../version | tr -d '\r\n' | tr -d ' ' | cut -d. -f1`
+MINOR=`cat ../version | tr -d '\r\n' | tr -d ' ' | cut -d. -f2`
+PATCH=`cat ../version | tr -d '\r\n' | tr -d ' ' | cut -d. -f3 | sed 's/[-_].*//'`
+SUFFIX=`cat ../version | tr -d '\r\n' | tr -d ' ' | cut -d. -f3 | sed -n 's/^[^_-]*[-_]//p' | cut -c-20`
 GIT_HASH=`git rev-parse --short=8 HEAD | cut -c-8`
 
 conf/conf_general.h: conf/conf_general.h.in ../package_name ../version

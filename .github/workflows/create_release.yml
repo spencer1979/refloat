@@ -5,6 +5,7 @@ on:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
       - 'v[0-9]+.[0-9]+.[0-9]+-beta[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+_R[0-9]+'
       - '*-preview[0-9]+'
 
 jobs:
@@ -21,15 +22,23 @@ jobs:
       - name: Extract Version
         run: |
           TAG="${{github.ref_name}}"
-          if [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+          if [[ $TAG =~ ^v ]]; then
             echo "VERSION=${TAG#v}" >> $GITHUB_ENV
           else
             echo "VERSION=${TAG}" >> $GITHUB_ENV
           fi
           if [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "PRERELEASE=false" >> $GITHUB_ENV
+          elif [[ $TAG =~ _R[0-9]+$ ]]; then
+            echo "PRERELEASE=true" >> $GITHUB_ENV
           else
             echo "PRERELEASE=true" >> $GITHUB_ENV
+          fi
+          VER="${TAG#v}"
+          if [[ $TAG =~ _R[0-9]+$ ]]; then
+            echo "RELEASE_TITLE=Refloat ${VER} (Spencer retrofit)" >> $GITHUB_ENV
+          else
+            echo "RELEASE_TITLE=Refloat ${VER}" >> $GITHUB_ENV
           fi
           if [[ $TAG =~ -preview[0-9]+$ ]]; then
             echo "PREVIEW=true" >> $GITHUB_ENV
@@ -40,7 +49,7 @@ jobs:
 
       - name: Check Tag Matches Version
         run: |
-          VER="`cat version`"
+          VER="`tr -d '\r' < version | tr -d ' ' | head -1`"
           if [ "${{env.VERSION}}" != "$VER" ]; then
             echo "Error: Tag version (${{env.VERSION}}) doesn't match version file ($VER)."
             exit 1
@@ -77,7 +86,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           tag: ${{github.ref}}
-          name: Refloat ${{env.VERSION}}
+          name: ${{env.RELEASE_TITLE}}
           draft: true
           artifacts: "refloat-${{env.VERSION}}.vescpkg,refloat-${{env.VERSION}}.elf,config_signature.txt"
           bodyFile: "release_notes.md"

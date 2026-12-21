@@ -92,12 +92,12 @@ Item {
         }
 
         var lastPart = dotSplit[2];
-        var dashPos = lastPart.search("-");
+        var sepPos = lastPart.search(/[-_]/);
         var patch = lastPart;
         var suffix = "";
-        if (dashPos > 0) {
-            patch = lastPart.substring(0, dashPos);
-            suffix = lastPart.substring(dashPos + 1);
+        if (sepPos > 0) {
+            patch = lastPart.substring(0, sepPos);
+            suffix = lastPart.substring(sepPos + 1);
         }
 
         return [Number(dotSplit[0]), Number(dotSplit[1]), Number(patch), suffix];
