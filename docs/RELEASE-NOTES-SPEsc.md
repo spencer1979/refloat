@@ -4,8 +4,10 @@
 
 ### Engine sound
 
-- Synthetic “engine” tone via FOC beep (dual-tone, RPM-linked), with enable, volume, tone frequencies, and ERPM range in **Refloat Cfg** under **Audible Feedback** and the **ENGINE** tab in the package UI.
-- Defaults tuned for outdoor use (e.g. 420 Hz / 500 Hz tones; ERPM max ~15 km/h on typical wheel).
+- Dual-tone reverse-warning sound via FOC beep, with enable, volume, tone frequencies, and ERPM range in **Refloat Cfg** under **Audible Feedback** and the **ENGINE** tab in the package UI.
+- Defaults match the reverse-warning clip: Tone 1 **313 Hz** pulsing at **4.1 Hz**, Tone 2 **1250 Hz** pulsing at **6.6 Hz**, Tone 2 quieter (scale 0.35).
+- Both pulse rates speed up with ERPM (about 10.3 Hz / 16.5 Hz at the top of the engine-sound range).
+- Boards still on the previous 420 Hz / 500 Hz defaults are migrated to the reverse-warning tones.
 - Volume soft-limited when IMU trust is low (reduces harsh sound over rough pavement).
 
 ### ASR-style hardware / app control
@@ -15,8 +17,9 @@
 
 ### UI (ENGINE tab)
 
-- ENGINE tab matches ASR-style layout: full-width volume slider, value label, and enable toggle (better on phone screens).
+- ENGINE tab matches ASR-style layout: full-width volume slider, value label, and **Turn on / Turn off Engine Sound** action button (better on phone screens).
 - Flushes pending slider volume when toggling enable so a refresh does not restore an old volume.
+- First tap enables reliably after install (no stale `meta.is_default` refresh undoing the toggle).
 
 ### Install notes
 

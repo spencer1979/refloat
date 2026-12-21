@@ -25,9 +25,11 @@
 typedef struct {
     const CfgEngineSound *cfg;
     float dt;
-    float phase_am;
+    float phase_am1;
+    float phase_am2;
     EMA gain;
-    EMA am_hz;
+    EMA am_hz1;
+    EMA am_hz2;
     bool in_range;
     bool is_playing;
 } EngineSound;

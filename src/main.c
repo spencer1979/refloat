@@ -1220,10 +1220,30 @@ static void read_cfg_from_eeprom(Data *d) {
     VESC_IF->free(buffer);
 }
 
+// Previous SPEsc defaults were 420/500 Hz with a shared pulse. Move those
+// boards onto the reverse-warning dual-tone without touching custom tunes.
+static void migrate_engine_sound_reverse_warning(RefloatConfig *cfg) {
+    CfgEngineSound *es = &cfg->engine_sound;
+    if (es->freq1 != 420 || es->freq2 != 500) {
+        return;
+    }
+
+    es->freq1 = CFG_DFLT_ENGINE_SOUND_FREQ1;
+    es->freq2 = CFG_DFLT_ENGINE_SOUND_FREQ2;
+    es->am_hz_min = CFG_DFLT_ENGINE_SOUND_AM_HZ_MIN;
+    es->am_hz_max = CFG_DFLT_ENGINE_SOUND_AM_HZ_MAX;
+    es->am_depth = CFG_DFLT_ENGINE_SOUND_AM_DEPTH;
+    es->am2_hz_min = CFG_DFLT_ENGINE_SOUND_AM2_HZ_MIN;
+    es->am2_hz_max = CFG_DFLT_ENGINE_SOUND_AM2_HZ_MAX;
+    es->am2_depth = CFG_DFLT_ENGINE_SOUND_AM2_DEPTH;
+    es->tone2_scale = CFG_DFLT_ENGINE_SOUND_TONE2_SCALE;
+}
+
 static void data_init(Data *d) {
     memset(d, 0, sizeof(Data));
 
     read_cfg_from_eeprom(d);
+    migrate_engine_sound_reverse_warning(&d->float_conf);
 
     time_init(&d->time);
 
@@ -2715,6 +2735,9 @@ static bool set_cfg(uint8_t *buffer) {
     }
 
     bool res = confparser_deserialize_refloatconfig(buffer, &d->float_conf);
+    if (res) {
+        migrate_engine_sound_reverse_warning(&d->float_conf);
+    }
 
     // don't allow to disable the package in the RUNNING state
     if (d->state.state == STATE_RUNNING) {

@@ -394,6 +394,16 @@ Item {
             update();
         }
 
+        // Writes without firing update() — avoids ENGINE tab refresh races on first install
+        // (meta.is_default delayed update() could reset enabled after the first tap).
+        function writeConfigSilently() {
+            if (!checkConfig()) return;
+
+            disarmDueUpdate();
+            unsetDefault();
+            vescCommands.customConfigSet(0, pkgConfig);
+        }
+
         function isDefault() {
             if (!checkConfig()) return null;
 
@@ -8207,8 +8217,12 @@ Item {
                     property bool engineSoundEnabled: false
                     property real engineSoundVolume: 0.55
                     property bool loadingConfig: false
+                    property double refreshSuppressUntil: 0
 
                     function refresh() {
+                        if (Date.now() < refreshSuppressUntil) {
+                            return;
+                        }
                         loadingConfig = true;
                         if (!packageConfig.checkConfig()) {
                             engineSoundEnabled = false;
@@ -8279,7 +8293,7 @@ Item {
                                     packageConfig.pkgConfig.updateParamDouble(
                                         "engine_sound.volume", engineSoundVolumeSlider.value
                                     );
-                                    packageConfig.writeConfig();
+                                    packageConfig.writeConfigSilently();
                                     engineSoundPanel.engineSoundVolume = engineSoundVolumeSlider.value;
                                 }
                             }
@@ -8321,7 +8335,9 @@ Item {
                     Button {
                         width: parent.width
                         enabled: packageConfig.checkConfig()
-                        text: engineSoundPanel.engineSoundEnabled ? "Engine Sound On" : "Engine Sound Off"
+                        text: engineSoundPanel.engineSoundEnabled
+                            ? "Turn off Engine Sound"
+                            : "Turn on Engine Sound"
 
                         onClicked: {
                             if (engineSoundPanel.loadingConfig) {
@@ -8332,15 +8348,16 @@ Item {
                             }
                             engineSoundVolumeWriteTimer.stop();
                             var enabled = !engineSoundPanel.engineSoundEnabled;
+                            engineSoundPanel.engineSoundEnabled = enabled;
+                            engineSoundPanel.refreshSuppressUntil = Date.now() + 800;
+                            engineSoundPanel.engineSoundVolume = engineSoundVolumeSlider.value;
                             packageConfig.pkgConfig.updateParamDouble(
                                 "engine_sound.volume", engineSoundVolumeSlider.value
                             );
                             packageConfig.pkgConfig.updateParamBool(
                                 "engine_sound.enabled", enabled
                             );
-                            packageConfig.writeConfig();
-                            engineSoundPanel.engineSoundVolume = engineSoundVolumeSlider.value;
-                            engineSoundPanel.engineSoundEnabled = enabled;
+                            packageConfig.writeConfigSilently();
                         }
                     }
 
@@ -8356,7 +8373,7 @@ Item {
                         wrapMode: Text.WordWrap
                         font.pixelSize: fontSizeSmall
                         color: Utility.getAppHexColor("disabledText")
-                        text: "Outdoor pedestrian warning: enable after mounting, raise volume outdoors, and tune tones in Cfg > Haptic Feedback > Engine Sound. If the deck vibrates and balance feels rough, keep “Limit Volume When IMU Trust Is Low” on."
+                        text: "Reverse-warning dual tone: 313 Hz and 1250 Hz by default. Pulse rate speeds up as ERPM rises. Enable after mounting, raise volume outdoors, and fine-tune in Cfg > Haptic Feedback > Engine Sound. If the deck vibrates and balance feels rough, keep “Limit Volume When IMU Trust Is Low” on."
                     }
                 }
             }

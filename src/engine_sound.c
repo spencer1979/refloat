@@ -25,6 +25,8 @@
 #define GAIN_FADE_TIME_CONSTANT 0.2f
 #define AM_HZ_SMOOTH_TIME_CONSTANT 0.2f
 #define GAIN_OFF_THRESHOLD 0.001f
+// Measured lag between the reverse-warning clip's two pulse envelopes.
+#define TONE2_PHASE_OFFSET 2.10f
 
 static const float two_pi = 2.0f * (float) M_PI;
 
@@ -36,13 +38,19 @@ static inline void foc_play_tone(int channel, float freq, float voltage) {
     VESC_IF->foc_play_tone(channel, freq, voltage);
 }
 
+static float pulse_envelope(float phase, float depth) {
+    const float am = 0.5f + 0.5f * sinf(phase);
+    return depth * am + (1.0f - depth);
+}
+
 static void engine_sound_calc_output(
     EngineSound *es,
     const State *state,
     const MotorData *md,
     bool alert_active,
     float accel_confidence,
-    float *voltage_out,
+    float *voltage1_out,
+    float *voltage2_out,
     bool *should_play_out
 ) {
     float target_gain = 0.0f;
@@ -71,38 +79,48 @@ static void engine_sound_calc_output(
         if (span > 0.0f) {
             t = clampf((abs_erpm - (float) erpm_min) / span, 0.0f, 1.0f);
         }
-        const float am_hz_target =
+
+        const float am1_target =
             es->cfg->am_hz_min + (es->cfg->am_hz_max - es->cfg->am_hz_min) * t;
-        ema_update(&es->am_hz, am_hz_target);
+        const float am2_target =
+            es->cfg->am2_hz_min + (es->cfg->am2_hz_max - es->cfg->am2_hz_min) * t;
+        ema_update(&es->am_hz1, am1_target);
+        ema_update(&es->am_hz2, am2_target);
 
-        es->phase_am += two_pi * es->am_hz.value * es->dt;
-        es->phase_am = fmodf(es->phase_am, two_pi);
-
-        const float am = 0.5f + 0.5f * sinf(es->phase_am);
-        const float depth = es->cfg->am_depth;
+        es->phase_am1 += two_pi * es->am_hz1.value * es->dt;
+        es->phase_am1 = fmodf(es->phase_am1, two_pi);
+        es->phase_am2 += two_pi * es->am_hz2.value * es->dt;
+        es->phase_am2 = fmodf(es->phase_am2, two_pi);
 
         ema_update(&es->gain, target_gain);
-        *voltage_out = es->cfg->volume * es->gain.value * (depth * am + (1.0f - depth));
 
+        float voltage_scale = es->cfg->volume * es->gain.value;
         if (es->cfg->vibration_limit) {
             const float floor_scale = es->cfg->vibration_min_scale;
             const float vibration_scale = clampf(accel_confidence, floor_scale, 1.0f);
-            *voltage_out *= vibration_scale;
+            voltage_scale *= vibration_scale;
         }
 
-        *should_play_out = es->gain.value > GAIN_OFF_THRESHOLD && *voltage_out > 0.0f;
+        *voltage1_out = voltage_scale * pulse_envelope(es->phase_am1, es->cfg->am_depth);
+        *voltage2_out = voltage_scale * es->cfg->tone2_scale *
+            pulse_envelope(es->phase_am2, es->cfg->am2_depth);
+        *should_play_out = es->gain.value > GAIN_OFF_THRESHOLD &&
+            (*voltage1_out > 0.0f || *voltage2_out > 0.0f);
         return;
     }
 
     ema_update(&es->gain, 0.0f);
-    *voltage_out = 0.0f;
+    *voltage1_out = 0.0f;
+    *voltage2_out = 0.0f;
     *should_play_out = false;
 }
 
-static void engine_sound_output_tones(EngineSound *es, float voltage, bool should_play) {
+static void engine_sound_output_tones(
+    EngineSound *es, float voltage1, float voltage2, bool should_play
+) {
     if (should_play) {
-        foc_play_tone(1, (float) es->cfg->freq1, voltage);
-        foc_play_tone(2, (float) es->cfg->freq2, voltage);
+        foc_play_tone(1, (float) es->cfg->freq1, voltage1);
+        foc_play_tone(2, (float) es->cfg->freq2, voltage2);
         es->is_playing = true;
         return;
     }
@@ -117,9 +135,11 @@ static void engine_sound_output_tones(EngineSound *es, float voltage, bool shoul
 void engine_sound_init(EngineSound *es) {
     es->cfg = 0;
     es->dt = 0.0f;
-    es->phase_am = 0.0f;
+    es->phase_am1 = 0.0f;
+    es->phase_am2 = TONE2_PHASE_OFFSET;
     ema_init(&es->gain);
-    ema_init(&es->am_hz);
+    ema_init(&es->am_hz1);
+    ema_init(&es->am_hz2);
     es->in_range = false;
     es->is_playing = false;
 }
@@ -128,7 +148,8 @@ void engine_sound_configure(EngineSound *es, const RefloatConfig *cfg, float fre
     es->cfg = &cfg->engine_sound;
     es->dt = frequency > 0.0f ? 1.0f / frequency : 0.0f;
     es->gain.alpha = ema_calculate_alpha_time_constant(GAIN_FADE_TIME_CONSTANT, frequency);
-    es->am_hz.alpha = ema_calculate_alpha_time_constant(AM_HZ_SMOOTH_TIME_CONSTANT, frequency);
+    es->am_hz1.alpha = ema_calculate_alpha_time_constant(AM_HZ_SMOOTH_TIME_CONSTANT, frequency);
+    es->am_hz2.alpha = ema_calculate_alpha_time_constant(AM_HZ_SMOOTH_TIME_CONSTANT, frequency);
 }
 
 void engine_sound_update(
@@ -142,10 +163,13 @@ void engine_sound_update(
         return;
     }
 
-    float voltage = 0.0f;
+    float voltage1 = 0.0f;
+    float voltage2 = 0.0f;
     bool should_play = false;
-    engine_sound_calc_output(es, state, md, alert_active, accel_confidence, &voltage, &should_play);
-    engine_sound_output_tones(es, voltage, should_play);
+    engine_sound_calc_output(
+        es, state, md, alert_active, accel_confidence, &voltage1, &voltage2, &should_play
+    );
+    engine_sound_output_tones(es, voltage1, voltage2, should_play);
 }
 
 void engine_sound_stop(EngineSound *es) {
@@ -154,7 +178,8 @@ void engine_sound_stop(EngineSound *es) {
     }
 
     ema_reset(&es->gain, 0.0f);
-    es->phase_am = 0.0f;
+    es->phase_am1 = 0.0f;
+    es->phase_am2 = TONE2_PHASE_OFFSET;
     es->in_range = false;
 
     if (!VESC_IF->foc_play_tone) {

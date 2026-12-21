@@ -4037,7 +4037,7 @@ p, li { white-space: pre-wrap; }
             <longName>Enable Engine Sound</longName>
             <type>5</type>
             <transmittable>1</transmittable>
-            <description>Play a dual-tone engine sound while riding in the configured ERPM range, intended as a pedestrian warning in open air. Disabled by default; enable after mounting and tune volume and frequencies outdoors.</description>
+            <description>Play a dual-tone reverse-warning sound while riding in the configured ERPM range. Defaults match a 313 Hz / 1250 Hz pedestrian beep; pulse rate increases with ERPM. Disabled by default; enable after mounting and tune volume outdoors.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_ENABLED</cDefine>
             <valInt>0</valInt>
         </engine_sound.enabled>
@@ -4077,15 +4077,15 @@ p, li { white-space: pre-wrap; }
             <longName>Tone 1 Frequency (outdoor / pedestrian)</longName>
             <type>2</type>
             <transmittable>1</transmittable>
-            <description>Frequency of the first tone (foc_play_tone channel 1). Defaults favor audibility outdoors; very low Hz may feel like vibration more than sound. For pedestrian warning in open air, try 380–450 Hz with Tone 2 slightly higher and adjust by ear.</description>
+            <description>Frequency of the first tone (foc_play_tone channel 1). Default 313 Hz matches the low tone of the reverse-warning clip.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_FREQ1</cDefine>
             <editorScale>1</editorScale>
             <editAsPercentage>0</editAsPercentage>
             <maxInt>600</maxInt>
             <minInt>60</minInt>
             <showDisplay>0</showDisplay>
-            <stepInt>10</stepInt>
-            <valInt>420</valInt>
+            <stepInt>1</stepInt>
+            <valInt>313</valInt>
             <suffix> Hz</suffix>
             <vTx>3</vTx>
         </engine_sound.freq1>
@@ -4093,41 +4093,41 @@ p, li { white-space: pre-wrap; }
             <longName>Tone 2 Frequency (outdoor / pedestrian)</longName>
             <type>2</type>
             <transmittable>1</transmittable>
-            <description>Frequency of the second tone (foc_play_tone channel 2). Keep a modest separation from Tone 1 for a dual-tone warning; increase both tones if pedestrians still cannot hear you outdoors.</description>
+            <description>Frequency of the second tone (foc_play_tone channel 2). Default 1250 Hz matches the high tone of the reverse-warning clip.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_FREQ2</cDefine>
             <editorScale>1</editorScale>
             <editAsPercentage>0</editAsPercentage>
-            <maxInt>600</maxInt>
+            <maxInt>2000</maxInt>
             <minInt>60</minInt>
             <showDisplay>0</showDisplay>
-            <stepInt>10</stepInt>
-            <valInt>500</valInt>
+            <stepInt>1</stepInt>
+            <valInt>1250</valInt>
             <suffix> Hz</suffix>
             <vTx>3</vTx>
         </engine_sound.freq2>
         <engine_sound.am_hz_min>
-            <longName>Pulse Rate at Min ERPM</longName>
+            <longName>Tone 1 Pulse Rate at Min ERPM</longName>
             <type>1</type>
             <transmittable>1</transmittable>
-            <description>How fast the warning pulses at low riding speed. Slightly higher defaults make the sound more noticeable to pedestrians without changing pitch.</description>
+            <description>How fast Tone 1 pulses at low riding speed. Default 4.1 Hz matches the reverse-warning clip.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_AM_HZ_MIN</cDefine>
             <editorDecimalsDouble>1</editorDecimalsDouble>
             <editorScale>1</editorScale>
             <editAsPercentage>0</editAsPercentage>
-            <maxDouble>12</maxDouble>
+            <maxDouble>20</maxDouble>
             <minDouble>0.5</minDouble>
             <showDisplay>0</showDisplay>
             <stepDouble>0.1</stepDouble>
-            <valDouble>2.5</valDouble>
+            <valDouble>4.1</valDouble>
             <vTxDoubleScale>10</vTxDoubleScale>
             <suffix> Hz</suffix>
             <vTx>7</vTx>
         </engine_sound.am_hz_min>
         <engine_sound.am_hz_max>
-            <longName>Pulse Rate at Max ERPM</longName>
+            <longName>Tone 1 Pulse Rate at Max ERPM</longName>
             <type>1</type>
             <transmittable>1</transmittable>
-            <description>Pulse rate at higher ERPM; increases with speed so bystanders hear a faster rhythm as you accelerate.</description>
+            <description>Tone 1 pulse rate at the top of the engine-sound ERPM range. Rhythm speeds up as ERPM rises.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_AM_HZ_MAX</cDefine>
             <editorDecimalsDouble>1</editorDecimalsDouble>
             <editorScale>1</editorScale>
@@ -4136,16 +4136,16 @@ p, li { white-space: pre-wrap; }
             <minDouble>0.5</minDouble>
             <showDisplay>0</showDisplay>
             <stepDouble>0.1</stepDouble>
-            <valDouble>9.5</valDouble>
+            <valDouble>10.3</valDouble>
             <vTxDoubleScale>10</vTxDoubleScale>
             <suffix> Hz</suffix>
             <vTx>7</vTx>
         </engine_sound.am_hz_max>
         <engine_sound.am_depth>
-            <longName>Modulation Depth (pedestrian notice)</longName>
+            <longName>Tone 1 Modulation Depth</longName>
             <type>1</type>
             <transmittable>1</transmittable>
-            <description>How strongly volume pulses between soft and loud (0 = steady, 1 = strongest pulsing). Higher values help pedestrians notice the warning in noise; start moderate and increase only if needed.</description>
+            <description>How strongly Tone 1 volume pulses between soft and loud (0 = steady, 1 = strongest pulsing). Default 0.60 matches the reverse-warning clip.</description>
             <cDefine>CFG_DFLT_ENGINE_SOUND_AM_DEPTH</cDefine>
             <editorDecimalsDouble>2</editorDecimalsDouble>
             <editorScale>1</editorScale>
@@ -4154,7 +4154,7 @@ p, li { white-space: pre-wrap; }
             <minDouble>0</minDouble>
             <showDisplay>0</showDisplay>
             <stepDouble>0.05</stepDouble>
-            <valDouble>0.72</valDouble>
+            <valDouble>0.60</valDouble>
             <vTxDoubleScale>1000</vTxDoubleScale>
             <suffix></suffix>
             <vTx>7</vTx>
@@ -4203,6 +4203,78 @@ p, li { white-space: pre-wrap; }
             <suffix></suffix>
             <vTx>7</vTx>
         </engine_sound.vibration_min_scale>
+        <engine_sound.am2_hz_min>
+            <longName>Tone 2 Pulse Rate at Min ERPM</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>How fast Tone 2 pulses at low riding speed. Default 6.6 Hz matches the reverse-warning clip.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_AM2_HZ_MIN</cDefine>
+            <editorDecimalsDouble>1</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>20</maxDouble>
+            <minDouble>0.5</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.1</stepDouble>
+            <valDouble>6.6</valDouble>
+            <vTxDoubleScale>10</vTxDoubleScale>
+            <suffix> Hz</suffix>
+            <vTx>7</vTx>
+        </engine_sound.am2_hz_min>
+        <engine_sound.am2_hz_max>
+            <longName>Tone 2 Pulse Rate at Max ERPM</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>Tone 2 pulse rate at the top of the engine-sound ERPM range. Kept faster than Tone 1 so the dual-tone character stays the same while speeding up.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_AM2_HZ_MAX</cDefine>
+            <editorDecimalsDouble>1</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>20</maxDouble>
+            <minDouble>0.5</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.1</stepDouble>
+            <valDouble>16.5</valDouble>
+            <vTxDoubleScale>10</vTxDoubleScale>
+            <suffix> Hz</suffix>
+            <vTx>7</vTx>
+        </engine_sound.am2_hz_max>
+        <engine_sound.am2_depth>
+            <longName>Tone 2 Modulation Depth</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>How strongly Tone 2 volume pulses between soft and loud (0 = steady, 1 = strongest pulsing). Default 0.80 matches the reverse-warning clip.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_AM2_DEPTH</cDefine>
+            <editorDecimalsDouble>2</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>1</maxDouble>
+            <minDouble>0</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.05</stepDouble>
+            <valDouble>0.80</valDouble>
+            <vTxDoubleScale>1000</vTxDoubleScale>
+            <suffix></suffix>
+            <vTx>7</vTx>
+        </engine_sound.am2_depth>
+        <engine_sound.tone2_scale>
+            <longName>Tone 2 Volume Scale</longName>
+            <type>1</type>
+            <transmittable>1</transmittable>
+            <description>Tone 2 loudness relative to Tone 1. Default 0.35 matches the reverse-warning clip, where the high tone is quieter than the low tone.</description>
+            <cDefine>CFG_DFLT_ENGINE_SOUND_TONE2_SCALE</cDefine>
+            <editorDecimalsDouble>2</editorDecimalsDouble>
+            <editorScale>1</editorScale>
+            <editAsPercentage>0</editAsPercentage>
+            <maxDouble>1</maxDouble>
+            <minDouble>0.05</minDouble>
+            <showDisplay>0</showDisplay>
+            <stepDouble>0.05</stepDouble>
+            <valDouble>0.35</valDouble>
+            <vTxDoubleScale>1000</vTxDoubleScale>
+            <suffix></suffix>
+            <vTx>7</vTx>
+        </engine_sound.tone2_scale>
         <disabled>
             <longName>Disable Package</longName>
             <type>5</type>
@@ -4412,6 +4484,10 @@ p, li { white-space: pre-wrap; }
         <ser>engine_sound.volume</ser>
         <ser>engine_sound.vibration_limit</ser>
         <ser>engine_sound.vibration_min_scale</ser>
+        <ser>engine_sound.am2_hz_min</ser>
+        <ser>engine_sound.am2_hz_max</ser>
+        <ser>engine_sound.am2_depth</ser>
+        <ser>engine_sound.tone2_scale</ser>
         <ser>meta.is_default</ser>
     </SerOrder>
     <Grouping>
@@ -4575,6 +4651,10 @@ p, li { white-space: pre-wrap; }
                     <param>engine_sound.volume</param>
                     <param>engine_sound.vibration_limit</param>
                     <param>engine_sound.vibration_min_scale</param>
+                    <param>engine_sound.am2_hz_min</param>
+                    <param>engine_sound.am2_hz_max</param>
+                    <param>engine_sound.am2_depth</param>
+                    <param>engine_sound.tone2_scale</param>
                     <param>::sep::Vibration Feedback</param>
                     <param>haptic.vibrate.frequency</param>
                     <param>haptic.vibrate.strength</param>
