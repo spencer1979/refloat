@@ -19,7 +19,7 @@ Historical engine-sound tags `v1.3.1`–`v1.3.5` on this fork are retired in fav
 
 ## Release notes (GitHub 介紹)
 
-For `_R*` tags, CI does **not** use upstream `changelog.py` (it would list Lukáš’s `Feature:` / `Fix:` commits, not your SPEsc work).
+For `_R*` tags, CI publishes **both** [`RELEASE-NOTES-SPEsc.md`](RELEASE-NOTES-SPEsc.md) (your fork) and **`changelog.py`** output (upstream `Feature:` / `Fix:` since the previous version tag on this commit’s history).
 
 1. **Automatic:** Edit [`RELEASE-NOTES-SPEsc.md`](RELEASE-NOTES-SPEsc.md) before tagging; push the tag to regenerate the draft release.
 2. **One-off:** On GitHub, edit the draft release body after CI finishes.

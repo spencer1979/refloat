@@ -86,9 +86,10 @@ jobs:
             echo "" >> release_notes.md
             cat docs/RELEASE-NOTES-SPEsc.md >> release_notes.md
             echo "" >> release_notes.md
-          else
-            python changelog.py >> release_notes.md
+            echo "## Upstream Refloat changes (since prior release tag)" >> release_notes.md
+            echo "" >> release_notes.md
           fi
+          python changelog.py >> release_notes.md
 
       - name: Create Release
         uses: ncipollo/release-action@v1
